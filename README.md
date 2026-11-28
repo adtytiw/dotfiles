@@ -207,6 +207,7 @@ systemctl --user restart xdg-desktop-portal xdg-desktop-portal-gtk
 
 ## Not mine, please confirm
 
-`phonebox.service` and `~/.local/share/PhoneBox`, Shelly, `btrfs-assistant`,
+(PhoneBox was removed 2026-11-28; backup in `~/.local/state/impasto/backups/phonebox-*`.)
+Shelly, `btrfs-assistant`,
 the `ufw` rules, `scx`, Flatpak apps and Brave: set up by someone other than
 this setup. Listed here only so they are not mistaken for impasto.
