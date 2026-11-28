@@ -11,3 +11,4 @@ Older history: `history/LOCAL-CHANGES.md` (items 1-23 and the 2026-11-28 invento
 - 2026-11-28 21:22  Track the current wallpaper (daniel-j-schwarz-ZeGQ22v9Zhk-unsplash.jpg): it is the desktop wallpaper and the source of the login-screen background, and was in no other repo
 - 2026-11-28 21:25  Add NOTICE.md and the GPL-3.0 text: files derived from impasto stay GPL-3.0, wallpaper credit
 - 2026-11-28 21:25  Moved the remote: this repo now pushes to the user's public adtytiw/dotfiles on branch impasto (not a separate private repo). Commits are authored with the GitHub noreply address; AGENTS.md says so
+- 2026-11-28 21:36  README: added desktop screenshot (screenshots/desktop.jpg, 2026-11-28) at the top

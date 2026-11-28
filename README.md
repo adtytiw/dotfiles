@@ -1,5 +1,7 @@
 # My impasto, and everything around it
 
+![My impasto desktop, 2026-11-28](screenshots/desktop.jpg)
+
 This folder documents what I changed on top of upstream
 [impasto](https://github.com/andreumassanet/impasto), why, where each change
 lives, and how to keep it through an update. The chronological ledger is
