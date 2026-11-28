@@ -62,9 +62,13 @@ If it is not in the table, prefer a place `./setup` never writes, and say so.
    `~/.local/state/impasto/backups/` (or use `sync.sh restore`, which does it).
    Look at a target before you delete or overwrite it.
 3. **After every change, run `local/sync.sh done "..."`** (see the workflow).
-   Committing in `~/impasto/local` is expected. **Pushing is not**: the repo has
-   a private GitHub remote (`adtytiw/impasto-local`); push only when the user
-   asks (`git -C ~/impasto/local push`). Committing or pushing in `~/impasto`
+   Committing in `~/impasto/local` is expected. **Pushing is not**: this repo's
+   remote is the user's **PUBLIC** `adtytiw/dotfiles`, branch `impasto` (never
+   `main`, which holds their other dotfiles). Push only when the user asks
+   (`git -C ~/impasto/local push`, which targets that branch). Everything
+   committed here becomes public, so never add credentials or personal data. Commits
+   must stay authored as `85674450+adtytiw@users.noreply.github.com`, never a
+   real email address. Committing or pushing in `~/impasto`
    is never allowed (rule 6).
 4. **Prefer update-safe places.** New Hyprland binds, rules and env go in
    `~/.config/hypr/custom/<module>.lua` (loaded after `modules/<module>.lua`),
