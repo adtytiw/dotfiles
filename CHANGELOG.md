@@ -7,3 +7,4 @@ Older history: `history/LOCAL-CHANGES.md` (items 1-23 and the 2026-11-28 invento
 - 2026-11-28 21:08  AGENTS.md now has the full workflow and a where-things-go table; added sync.sh done; global pointers for Claude Code and OpenCode are tracked
 - 2026-11-28 21:10  CLAUDE.md: add a fallback telling the agent to read AGENTS.md if the @import did not load it
 - 2026-11-28 21:12  Removed apply-outside.sh: its hard-coded values could drift. The non-file settings are now written out in README.md (Rebuilding the non-file settings), with a rule to update them when they change
+- 2026-11-28 21:15  AGENTS.md: the repo now has a private GitHub remote; agents commit locally but push only when asked
