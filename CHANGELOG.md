@@ -5,3 +5,4 @@ Older history: `history/LOCAL-CHANGES.md` (items 1-23 and the 2026-11-28 invento
 
 - 2026-11-28 21:00  Created this folder as its own git repo: sync.sh, tracked.txt, files/ mirror of 30 edited files, AGENTS.md rules for future agents. impasto's own git ignores it.
 - 2026-11-28 21:08  AGENTS.md now has the full workflow and a where-things-go table; added sync.sh done; global pointers for Claude Code and OpenCode are tracked
+- 2026-11-28 21:10  CLAUDE.md: add a fallback telling the agent to read AGENTS.md if the @import did not load it
