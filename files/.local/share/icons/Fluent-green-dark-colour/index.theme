@@ -1,0 +1,26 @@
+[Icon Theme]
+Name=Fluent green dark (colour)
+Comment=Fluent green dark, with its full-colour place, file-type and device icons at every size instead of the outline ones
+Inherits=Fluent-green-dark,hicolor
+Directories=scalable/places,scalable/mimetypes,scalable/devices
+
+[scalable/places]
+Size=64
+MinSize=16
+MaxSize=512
+Type=Scalable
+Context=Places
+
+[scalable/mimetypes]
+Size=64
+MinSize=16
+MaxSize=512
+Type=Scalable
+Context=MimeTypes
+
+[scalable/devices]
+Size=64
+MinSize=16
+MaxSize=512
+Type=Scalable
+Context=Devices

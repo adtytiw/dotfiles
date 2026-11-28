@@ -1,0 +1,3 @@
+# Which terminal xdg-terminal-exec uses, in order. Anything that launches a
+# Terminal=true app (nvim, btop, ...) from Nautilus or a browser goes here.
+kitty.desktop
