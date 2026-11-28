@@ -127,7 +127,8 @@ local/sync.sh diff              # what changed since the last save
 local/sync.sh restore --dry-run # copies -> live, preview
 local/sync.sh note "…"          # dated line in CHANGELOG.md
 local/sync.sh done "…"          # save + note + commit (use this to finish)
-bash local/apply-outside.sh --dry-run   # the non-file settings (gsettings, icons)
+# gsettings / KDE keys are not files: they are written in README.md >
+# "Rebuilding the non-file settings". If you change one, update that block.
 cd ~/impasto && ./setup files list      # read-only: what setup would keep
 ```
 

@@ -18,8 +18,8 @@ Machine: CachyOS, Hyprland 0.57, Quickshell, Charcoal Black palette
   never writes. Copies are in `files/.config/hypr/custom/`.
 - Things that are **not** impasto (packages, portal config, icon themes,
   gsettings, app configs) are listed below. `sync.sh restore` brings the files
-  back; [`apply-outside.sh`](apply-outside.sh) re-applies the settings that are
-  not files.
+  back; the few settings that are not files are written out under
+  [Rebuilding the non-file settings](#rebuilding-the-non-file-settings).
 - **This folder is its own git repo**, separate from impasto's, and holds a
   copy of every file I edited (`files/`, 30 of them). `AGENTS.md` tells any
   future Claude or other agent the rules. See [How to keep this
@@ -149,15 +149,33 @@ sudo) and the traps already hit. A Claude Code session opened in this folder
 loads it automatically through `CLAUDE.md`; sessions opened elsewhere are
 pointed here by `~/.claude/CLAUDE.md`.
 
-### Re-applying the non-file settings
+### Rebuilding the non-file settings
+
+These are not files, so `sync.sh` cannot copy them. They are written out here
+**by hand, as of 2026-11-28**: a reference for a rebuild, not something that
+runs by itself. Check the current values first (`gsettings get <schema> <key>`)
+and **update this block whenever one of them changes**.
 
 ```
-bash local/apply-outside.sh --dry-run
-bash local/apply-outside.sh              # user-level only, no sudo
-```
+# colour icon theme: Fluent's coloured scalable icons at every size
+T=~/.local/share/icons/Fluent-green-dark-colour
+mkdir -p $T/scalable
+for k in places mimetypes devices; do
+  ln -s ~/.local/share/icons/Fluent-green-dark/scalable/$k $T/scalable/$k
+done
+local/sync.sh restore .local/share/icons/Fluent-green-dark-colour/index.theme
+gtk-update-icon-cache -f -t $T
 
-It sets the colour-icon-theme symlinks, the gsettings icon theme and default
-terminal, the KDE terminal key, and restarts the file-picker portal.
+# desktop settings
+gsettings set org.gnome.desktop.interface icon-theme 'Fluent-green-dark-colour'
+gsettings set org.gnome.desktop.default-applications.terminal exec 'kitty'
+gsettings set org.gnome.desktop.default-applications.terminal exec-arg '-e'
+kwriteconfig6 --file kdeglobals --group General --key TerminalApplication kitty
+kwriteconfig6 --file kdeglobals --group General --key TerminalService kitty.desktop
+
+# so the file picker reads its config
+systemctl --user restart xdg-desktop-portal xdg-desktop-portal-gtk
+```
 
 ## Gotchas
 
