@@ -6,7 +6,37 @@ without noticing. This folder (`~/impasto/local/`) is its own small git repo and
 the safety net. Follow the rules below on every change, however small.
 
 `README.md` is the human map of what was changed and why. `CHANGELOG.md` is the
-running log. This file is the rules.
+running log. This file is the rules. The user rarely edits config by hand: **you
+make the changes, so keeping this repo current is your job, not theirs.**
+
+## The workflow (every change, in this order)
+
+1. `local/sync.sh status`: anything not `ok` means live differs from the saved
+   copy. Find out why before editing on top of it.
+2. Decide where the change goes (table below). Back up what you overwrite.
+3. Make the change, then test it the real way (screenshot with `grim`).
+4. A file I have not edited before: `local/sync.sh track <path>`.
+5. Finish with **`local/sync.sh done "what changed and why"`**. It saves every
+   tracked file, logs a line in `CHANGELOG.md` and commits in this repo (not in
+   `~/impasto`, nothing is pushed). Do this without being asked.
+6. Tell the user what you changed, what you did not verify, and anything that
+   needs their sudo.
+
+## Where a change goes
+
+| The user asks for | Put it in | Notes |
+|---|---|---|
+| A keybind | `~/.config/hypr/custom/keybinds.lua` | Never `hypr/modules/`. `hyprctl reload`, then test the key. |
+| A window rule (float, opacity, blur, size) | `~/.config/hypr/custom/windowrules.lua` | Find the class with `hyprctl clients`; it is often not the app's name. |
+| An env var, cursor, monitor | `~/.config/hypr/custom/env.lua` / `monitors.lua` | |
+| Colours or theming of an app | the generator in `~/.config/quickshell/scripts/theme_manager.py` | Not the generated output (rule 5). Track the script. |
+| A new shell setting or toggle | `~/.config/quickshell/` (`settings/*.qml`, `services/*.qml`) | Track each file. Quickshell hot-reloads. |
+| A GTK/Qt/KDE setting | the tool's own file, then track it | GTK also reads gsettings first. |
+| A portal, terminal or default-app change | `~/.config/xdg-desktop-portal/`, `mimeapps.list`, `xdg-terminals.list` | |
+| Something that needs root (`/etc`, `/usr`, packages) | give the user the command | Document it in `README.md`. |
+| A new package | tell the user the `paru -S` line | Add it to `README.md` > Packages. |
+
+If it is not in the table, prefer a place `./setup` never writes, and say so.
 
 ## The three layers (know which one you are touching)
 
@@ -31,13 +61,9 @@ running log. This file is the rules.
 2. **Back up before overwriting.** Copy the original to
    `~/.local/state/impasto/backups/` (or use `sync.sh restore`, which does it).
    Look at a target before you delete or overwrite it.
-3. **After every change:**
-   - `local/sync.sh track <path>` for a new file I edited (it refuses secrets),
-     or `local/sync.sh save` for existing ones;
-   - `local/sync.sh note "what changed and why"`;
-   - commit in this repo: `git -C ~/impasto/local add -A && git -C
-     ~/impasto/local commit -m "..."`. Commit only when asked, but always leave
-     the tree saved and noted.
+3. **After every change, run `local/sync.sh done "..."`** (see the workflow).
+   Committing in `~/impasto/local` is expected. Committing or pushing in
+   `~/impasto` is not (rule 6).
 4. **Prefer update-safe places.** New Hyprland binds, rules and env go in
    `~/.config/hypr/custom/<module>.lua` (loaded after `modules/<module>.lua`),
    not in `hypr/modules/`. Editing an impasto file is allowed, but then it must
@@ -49,8 +75,9 @@ running log. This file is the rules.
    scheme. Change the **generator** (`quickshell/scripts/theme_manager.py`).
 6. **Never run these without the user asking, in so many words:**
    `./setup update|install|sync|uninstall|files reset|--restore`, `git pull`,
-   `git checkout`, `git reset` or `git stash` in `~/impasto`, `rm -r` of a
-   config folder. The user has uncommitted edits in `~/impasto` too.
+   `git checkout`, `git reset`, `git stash`, `git commit` or `git push` in
+   `~/impasto`, `rm -r` of a config folder. The user has uncommitted edits in
+   `~/impasto` too.
 7. **Never read, print, copy or commit credentials**: `~/.config/gh`, browser
    profiles, `~/.ssh`, `~/.gnupg`, wallets, `accounts.json`, tokens, `.env`.
    `sync.sh` refuses them; keep to the same rule everywhere else.
@@ -99,6 +126,7 @@ local/sync.sh track <path>      # start tracking a file (refuses secrets)
 local/sync.sh diff              # what changed since the last save
 local/sync.sh restore --dry-run # copies -> live, preview
 local/sync.sh note "…"          # dated line in CHANGELOG.md
+local/sync.sh done "…"          # save + note + commit (use this to finish)
 bash local/apply-outside.sh --dry-run   # the non-file settings (gsettings, icons)
 cd ~/impasto && ./setup files list      # read-only: what setup would keep
 ```

@@ -1,41 +1,40 @@
-# Every file listed here is copied into files/ by `local/sync.sh save`.
-# Paths are relative to $HOME. Add one with: local/sync.sh track <path>
-# Never list credentials or tokens; sync.sh refuses them anyway.
 
-# ── Hyprland: personal files (./setup never writes hypr/custom/) ────────────
+.claude/CLAUDE.md
+.config/gtk-3.0/settings.ini
+.config/gtk-4.0/settings.ini
 .config/hypr/custom/env.lua
 .config/hypr/custom/keybinds.lua
 .config/hypr/custom/windowrules.lua
-
-# ── impasto files I edited (in ~/impasto/home too; this copy survives a pull) ─
 .config/hypr/modules/keybinds.lua
 .config/hypr/modules/windowrules.lua
+.config/opencode/AGENTS.md
+.config/quickshell/bar/widgets/WorkspacesWidget.qml
 .config/quickshell/Commands.qml
+.config/quickshell/lock/LockClock.qml
+.config/quickshell/lock/LockSurface.qml
 .config/quickshell/scripts/compositor.py
 .config/quickshell/scripts/theme_manager.py
 .config/quickshell/services/CompositorService.qml
-.config/quickshell/services/MonitorService.qml
-.config/quickshell/settings/AppearanceSection.qml
-.config/quickshell/settings/WindowsSection.qml
-.local/share/nautilus-python/extensions/impasto.py
-.config/gtk-3.0/settings.ini
-.config/gtk-4.0/settings.ini
-
-# ── impasto files I edited earlier (lock, login, splash, palette) ───────────
-.config/quickshell/bar/widgets/WorkspacesWidget.qml
-.config/quickshell/lock/LockClock.qml
-.config/quickshell/lock/LockSurface.qml
 .config/quickshell/services/LockService.qml
+.config/quickshell/services/MonitorService.qml
 .config/quickshell/services/SettingsService.qml
+.config/quickshell/settings/AppearanceSection.qml
 .config/quickshell/settings/BarSection.qml
 .config/quickshell/settings/SessionSection.qml
+.config/quickshell/settings/WindowsSection.qml
 .config/quickshell/theme/Palettes.qml
-impasto/setup
-impasto/system/usr/share/sddm/themes/impasto/Main.qml
-impasto/system/usr/share/sddm/themes/impasto/components/Clock.qml
-
-# ── outside impasto ─────────────────────────────────────────────────────────
-.config/xdg-desktop-portal/portals.conf
 .config/xdg-desktop-portal/hyprland-portals.conf
+.config/xdg-desktop-portal/portals.conf
 .config/xdg-terminals.list
+# Every file listed here is copied into files/ by `local/sync.sh save`.
+# ── Hyprland: personal files (./setup never writes hypr/custom/) ────────────
+# ── impasto files I edited earlier (lock, login, splash, palette) ───────────
+# ── impasto files I edited (in ~/impasto/home too; this copy survives a pull) ─
+impasto/setup
+impasto/system/usr/share/sddm/themes/impasto/components/Clock.qml
+impasto/system/usr/share/sddm/themes/impasto/Main.qml
 .local/share/icons/Fluent-green-dark-colour/index.theme
+.local/share/nautilus-python/extensions/impasto.py
+# Never list credentials or tokens; sync.sh refuses them anyway.
+# ── outside impasto ─────────────────────────────────────────────────────────
+# Paths are relative to $HOME. Add one with: local/sync.sh track <path>

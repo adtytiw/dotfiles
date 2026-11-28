@@ -12,6 +12,7 @@
 #                                    copies -> live; a differing live file is
 #                                    backed up first
 #   local/sync.sh note "text"        add a dated line to CHANGELOG.md
+#   local/sync.sh done "text"        save + note + commit, in this repo only
 #   local/sync.sh list               the tracked paths
 #
 # Paths are $HOME-relative (.config/hypr/custom/env.lua), ~/..., or absolute
@@ -181,6 +182,21 @@ cmd_note() {
     printf 'noted in CHANGELOG.md\n'
 }
 
+# The one call that finishes a change: copies every tracked file, logs the
+# change, and commits in THIS repo (never in ~/impasto, and nothing is pushed).
+cmd_done() {
+    (( $# )) || die 'done what? local/sync.sh done "what changed and why"'
+    cmd_save
+    cmd_note "$@"
+    git -C "$here" add -A
+    if git -C "$here" diff --cached --quiet; then
+        printf 'nothing new to commit\n'
+    else
+        git -C "$here" commit -q -m "$*" && printf 'committed %s\n' "$(git -C "$here" log -1 --format='%h %s')"
+    fi
+    cmd_status | tail -1
+}
+
 case ${1:-help} in
     status)  shift; cmd_status "$@" ;;
     save)    shift; cmd_save "$@" ;;
@@ -189,6 +205,7 @@ case ${1:-help} in
     diff)    shift; cmd_diff "$@" ;;
     restore) shift; cmd_restore "$@" ;;
     note)    shift; cmd_note "$@" ;;
+    done)    shift; cmd_done "$@" ;;
     list)    tracked ;;
-    *)       sed -n '2,23p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' ;;
+    *)       sed -n '2,24p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' ;;
 esac
