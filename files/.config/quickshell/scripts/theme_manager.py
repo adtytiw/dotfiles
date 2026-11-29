@@ -2699,10 +2699,10 @@ def write_imv_config(colors):
 def build_ytmrs_theme(colors):
     """ytm-rs's theme.conf: accent, three text tones and the dialog surfaces.
 
-    No `background` line: with none, pages keep the album art, which is the
-    app's own look. Surfaces and menus are the palette's, so dialogs match.
+    The `background` is the flat window ground GTK and ZapFast use. Without
+    it ytm-rs paints pages from the album art, which clashes with the rest.
     """
-    ground = terminal_background(colors)
+    ground = gtk_ground(colors.get("background", "#1e1e1e"), colors["accent"])
     surface = gtk_ground(colors.get("surface", ground), colors["accent"])
     menu = gtk_ground(colors.get("surfaceHover", surface), colors["accent"])
     accent = lift(colors["accent"], MIN_CONTRAST, ground)
@@ -2720,7 +2720,7 @@ def build_ytmrs_theme(colors):
         f"text-dim = {muted}",
         f"text-faint = {faint}",
         "",
-        "# background is left out so pages keep the album art.",
+        f"background = {ground}",
         f"surface = {surface}",
         f"menu = {menu}",
     ]) + "\n"
