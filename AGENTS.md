@@ -95,6 +95,33 @@ If it is not in the table, prefer a place `./setup` never writes, and say so.
    real portal, not a test window). Report failures and unverified parts plainly.
 10. **Ask before widening scope.** Do what was asked; list follow-ups.
 
+## Following upstream impasto (decided 2026-11-29)
+
+This setup is **pinned** to impasto commit `311b808` (2026-11-15) and is kept
+as its own source of truth. Do not run `./setup update`, `git pull` or fetch
+in `~/impasto` to "catch up", and do not suggest it unprompted. The drift is
+small and known: 27 impasto-owned files edited (about 875 changed lines, 520 of
+them the app writers in `theme_manager.py`), plus 16 files that are wholly
+the user's and sit outside impasto's tree.
+
+**When the user says they want to update from upstream, fork first.** Do not
+merge by hand through `.new` files. Then:
+
+1. Ask before creating anything on GitHub; a fork and anything pushed to it is
+   public (same rule as rule 3).
+2. Fork `andreumassanet/impasto` and put the edits on a branch of the fork, one
+   commit per feature, so upstream can be rebased under them. `tracked.txt`
+   lists the files; `files/` holds the edited copies; `CHANGELOG.md` and
+   `README.md` say what each change is and why.
+3. Rebase onto upstream's new head and resolve conflicts there. The likely
+   ones are `theme_manager.py` and `Bar.qml`. Consider moving the app writers
+   out of `theme_manager.py` into their own module first, to cut future
+   conflicts.
+4. Never touch the user's uncommitted edits in `~/impasto` (25 files at the
+   time of writing) without asking; work in a separate clone or worktree.
+5. Re-verify the real things afterwards (the bar, the themed apps, the portals)
+   with screenshots, and update this section's pin and numbers.
+
 ## Traps already hit (do not repeat)
 
 - **`xdg-desktop-portal-gnome` cannot be the file picker on Hyprland**: it
