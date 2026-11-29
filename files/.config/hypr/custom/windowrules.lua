@@ -19,3 +19,17 @@ hl.window_rule({
 
     opacity = "0.90 0.90",
 })
+
+-- · Blur toggle (SUPER + SHIFT + B): while the flag file exists the windows
+--   above go back to fully opaque, since see-through without blur is a mess.
+--   Later rules win, so these override the 0.90 ones.
+local blur_flag = io.open(os.getenv("XDG_RUNTIME_DIR") .. "/impasto-blur-off", "r")
+if blur_flag then
+    blur_flag:close()
+    hl.window_rule({
+        name  = "blur-off-opaque",
+        match = { class = "^(zapfast|ytm-rs|code|Code|code-oss|VSCodium|com\\.microsoft\\.VSCode)$" },
+
+        opacity = "1.0 1.0",
+    })
+end

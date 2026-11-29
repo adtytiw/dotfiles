@@ -1,0 +1,15 @@
+#!/bin/bash
+# Turn the see-through blur look off or on: compositor blur, the 0.90 window
+# opacity rules (custom/windowrules.lua reads the flag) and kitty's own
+# translucency. The flag lives in the runtime dir, so a fresh login is blur on.
+flag="$XDG_RUNTIME_DIR/impasto-blur-off"
+if [ -e "$flag" ]; then rm -f "$flag"; opacity=0.90; blur=true; msg="Blur on"
+else touch "$flag"; opacity=1; blur=false; msg="Blur off"; fi
+hyprctl reload >/dev/null
+# The shell pushes its saved blur setting after every reload; set ours after it.
+sleep 1.2
+hyprctl eval "hl.config({ decoration = { blur = { enabled = $blur } } })" >/dev/null
+for sock in "$XDG_RUNTIME_DIR"/kitty.sock*; do
+    [ -S "$sock" ] && kitten @ --to "unix:$sock" set-background-opacity -a "$opacity" >/dev/null 2>&1
+done
+notify-send -t 1500 "$msg" 2>/dev/null

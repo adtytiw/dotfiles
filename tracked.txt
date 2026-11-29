@@ -33,6 +33,7 @@
 impasto/setup
 impasto/system/usr/share/sddm/themes/impasto/components/Clock.qml
 impasto/system/usr/share/sddm/themes/impasto/Main.qml
+.local/bin/blur-toggle
 .local/share/icons/Fluent-green-dark-colour/index.theme
 .local/share/nautilus-python/extensions/impasto.py
 .local/share/wallpapers/daniel-j-schwarz-ZeGQ22v9Zhk-unsplash.jpg
