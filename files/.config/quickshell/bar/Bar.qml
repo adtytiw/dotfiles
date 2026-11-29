@@ -210,7 +210,7 @@ PanelWindow {
     // centre line: half a margin from the top edge looked cramped next to
     // the notch, which touches it. Only the capsule styles; in one capsule or
     // the bezel the sides are inside the band and keep its centre.
-    readonly property real sideDrop: SettingsService.notched && !root.unified ? 3 : 0
+    readonly property real sideDrop: SettingsService.notched && !root.unified ? 4 : 0
 
     readonly property int collapsedHeight: Theme.barBand
 
