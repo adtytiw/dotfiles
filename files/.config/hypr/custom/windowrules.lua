@@ -10,3 +10,12 @@ hl.window_rule({
     center = true,
     size   = {1000, 660},
 })
+
+-- · ytm-rs draws opaque, so the compositor makes it see-through for the blur,
+--   at the same 0.90 as kitty, ZapFast and VS Code. The text fades with it.
+hl.window_rule({
+    name  = "ytm-rs-glass",
+    match = { class = "^(ytm-rs)$" },
+
+    opacity = "0.90 0.90",
+})
