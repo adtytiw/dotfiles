@@ -18,10 +18,12 @@
 .config/quickshell/services/LockService.qml
 .config/quickshell/services/MonitorService.qml
 .config/quickshell/services/SettingsService.qml
+.config/quickshell/services/ShortcutService.qml
 .config/quickshell/settings/AppearanceSection.qml
 .config/quickshell/settings/BarSection.qml
 .config/quickshell/settings/SessionSection.qml
 .config/quickshell/settings/WindowsSection.qml
+.config/quickshell/shell.qml
 .config/quickshell/theme/Palettes.qml
 .config/xdg-desktop-portal/hyprland-portals.conf
 .config/xdg-desktop-portal/portals.conf
