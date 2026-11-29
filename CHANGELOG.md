@@ -17,3 +17,4 @@ Older history: `history/LOCAL-CHANGES.md` (items 1-23 and the 2026-11-28 invento
 - 2026-11-29 18:36  ytm-rs theme.conf now sets background (flat window ground, matching GTK/ZapFast): without it pages used album art and did not match; verified by screenshot
 - 2026-11-29 18:42  Window rule: ytm-rs gets the same 0.90 opacity as kitty/ZapFast/VS Code so the compositor blur shows through (custom/windowrules.lua)
 - 2026-11-29 18:44  SUPER+SHIFT+B toggles the whole blur look: ~/.local/bin/blur-toggle (compositor blur off, ytm-rs/ZapFast/VS Code opacity rules overridden to opaque via a flag in XDG_RUNTIME_DIR, kitty opacity 1). Shell re-pushes blur after a reload, so the script sets it after a 1.2s wait
+- 2026-11-29 18:46  Game mode now also makes windows opaque: CompositorService calls blur-toggle on/off when game mode changes (blur-toggle takes an on/off argument). Before, game mode killed blur but left the 0.90 see-through windows

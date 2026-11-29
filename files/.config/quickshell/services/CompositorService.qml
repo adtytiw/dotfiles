@@ -183,7 +183,17 @@ Singleton {
     // look.lua, and only a reload reads it back.
     readonly property bool gameMode: SettingsService.gameMode
 
+    // Game mode also drops the see-through windows, which are opaque without
+    // blur: `~/.local/bin/blur-toggle` owns that (opacity rules, kitty).
+    readonly property Process opacityToggle: Process {}
+
+    function setSeeThrough(on: bool): void {
+        root.opacityToggle.command = [Quickshell.env("HOME") + "/.local/bin/blur-toggle", on ? "on" : "off"]
+        root.opacityToggle.running = true
+    }
+
     onGameModeChanged: {
+        root.setSeeThrough(!root.gameMode)
         if (!root.gameMode) {
             root.reloader.running = true
             return

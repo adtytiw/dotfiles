@@ -3,7 +3,12 @@
 # opacity rules (custom/windowrules.lua reads the flag) and kitty's own
 # translucency. The flag lives in the runtime dir, so a fresh login is blur on.
 flag="$XDG_RUNTIME_DIR/impasto-blur-off"
-if [ -e "$flag" ]; then rm -f "$flag"; opacity=0.90; blur=true; msg="Blur on"
+# Optional argument: "on" or "off" instead of flipping.
+want="$1"
+[ -z "$want" ] && { [ -e "$flag" ] && want=on || want=off; }
+if [ "$want" = on ] && [ ! -e "$flag" ]; then exit 0; fi
+if [ "$want" = off ] && [ -e "$flag" ]; then exit 0; fi
+if [ "$want" = on ]; then rm -f "$flag"; opacity=0.90; blur=true; msg="Blur on"
 else touch "$flag"; opacity=1; blur=false; msg="Blur off"; fi
 hyprctl reload >/dev/null
 # The shell pushes its saved blur setting after every reload; set ours after it.
