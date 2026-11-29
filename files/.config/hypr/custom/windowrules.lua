@@ -20,6 +20,14 @@ hl.window_rule({
     opacity = "0.90 0.90",
 })
 
+-- · Obsidian draws opaque too (class md.obsidian.Obsidian): same glass.
+hl.window_rule({
+    name  = "obsidian-glass",
+    match = { class = "^(md\\.obsidian\\.Obsidian)$" },
+
+    opacity = "0.90 0.90",
+})
+
 -- · Blur toggle (SUPER + SHIFT + B): while the flag file exists the windows
 --   above go back to fully opaque, since see-through without blur is a mess.
 --   Later rules win, so these override the 0.90 ones.
@@ -28,7 +36,7 @@ if blur_flag then
     blur_flag:close()
     hl.window_rule({
         name  = "blur-off-opaque",
-        match = { class = "^(zapfast|ytm-rs|code|Code|code-oss|VSCodium|com\\.microsoft\\.VSCode)$" },
+        match = { class = "^(zapfast|ytm-rs|code|Code|code-oss|VSCodium|com\\.microsoft\\.VSCode|md\\.obsidian\\.Obsidian)$" },
 
         opacity = "1.0 1.0",
     })

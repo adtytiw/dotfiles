@@ -34,7 +34,7 @@ SettingsSection {
         { id: "imv", label: "imv" }, { id: "ytmrs", label: "ytm-rs" }, { id: "gtk", label: "GTK" },
         { id: "qt", label: Tr.t("Qt and KDE") }, { id: "vesktop", label: "Vesktop" }, { id: "zapfast", label: "ZapFast" },
         { id: "spotify", label: "Spotify" }, { id: "vscodium", label: "VS Code" },
-        { id: "zen", label: "Zen" }, { id: "nautilus", label: "Nautilus" }
+        { id: "zen", label: "Zen" }, { id: "nautilus", label: "Nautilus" }, { id: "obsidian", label: "Obsidian" }
     ]
 
     function themeTargetOn(id: string): bool {
