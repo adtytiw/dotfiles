@@ -9,8 +9,12 @@
 .config/hypr/modules/windowrules.lua
 .config/opencode/AGENTS.md
 .config/quickshell/bar/Bar.qml
+.config/quickshell/bar/island/TrayMenuPanel.qml
+.config/quickshell/bar/widgets/TrayWidget.qml
 .config/quickshell/bar/widgets/WorkspacesWidget.qml
 .config/quickshell/Commands.qml
+.config/quickshell/components/TrayIcon.qml
+.config/quickshell/components/tray-icons/zapfast.svg
 .config/quickshell/lock/LockClock.qml
 .config/quickshell/lock/LockSurface.qml
 .config/quickshell/scripts/compositor.py

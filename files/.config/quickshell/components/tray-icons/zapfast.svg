@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="9 9.5 44 44" width="64" height="64">
+  <!-- ZapFast's tray icon redrawn as an outline: the speech bubble of its own
+       icon, in white, with nothing behind it, so it sits on the bar like the
+       other glyphs. Cropped to the bubble, so it is as large as the glyphs beside it. -->
+  <g fill="none" stroke="#ffffff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="31" cy="32" r="15.7"/>
+    <path d="M19.2 43.3 L16.2 48.3 L24.8 46.2"/>
+  </g>
+</svg>
