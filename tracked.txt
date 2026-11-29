@@ -8,6 +8,7 @@
 .config/hypr/modules/keybinds.lua
 .config/hypr/modules/windowrules.lua
 .config/opencode/AGENTS.md
+.config/quickshell/bar/Bar.qml
 .config/quickshell/bar/widgets/WorkspacesWidget.qml
 .config/quickshell/Commands.qml
 .config/quickshell/lock/LockClock.qml
