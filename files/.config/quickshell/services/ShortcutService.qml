@@ -55,7 +55,7 @@ Singleton {
         { name: "cheatsheetWindow", label: "Keys in a window",   description: "Shell · Open the cheatsheet in a window" },
         { name: "zen",            label: "Zen",                  description: "Shell · Hide or show the bar" },
         { name: "widgets",        label: "Hide the widgets",     description: "Shell · Hide or show the desktop widgets" },
-        { name: "blur",          label: "Blur",                 description: "Shell · Blur off or on" },
+        { name: "blur",          label: "Blur",                 description: "Shell: Blur off or on" },
         { name: "game",           label: "Game mode",            description: "Shell · Turn game mode on or off" },
         { name: "layout",         label: "Window layout",        description: "Windows · Cycle the layout" },
         { name: "packages",       label: "Packages",             description: "Shell · Open the packages" },

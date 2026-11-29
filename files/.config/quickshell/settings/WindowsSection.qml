@@ -9,6 +9,8 @@
 
 import QtQuick
 import QtQuick.Layouts
+import Quickshell
+import Quickshell.Io
 
 import "../theme"
 import "../services"
@@ -172,6 +174,49 @@ SettingsSection {
             ToggleSwitch {
                 checked: SettingsService.windowShadow
                 onToggled: checked => SettingsService.set("windowShadow", checked)
+            }
+        }
+
+        // The same switch as SUPER + SHIFT + B (`~/.local/bin/blur-toggle`):
+        // blur and the 0.90 see-through windows (kitty, ytm-rs, ZapFast, VS
+        // Code) together. The state is a flag in the runtime directory, so it
+        // is read again whenever this page is shown.
+        SettingRow {
+            id: blurLook
+
+            property bool off: false
+
+            label: Tr.t("Blur look")
+            reading: ShortcutService.current("Shell: Blur off or on")
+
+            Component.onCompleted: blurState.running = true
+
+            Connections {
+                target: root
+                function onVisibleChanged(): void {
+                    if (root.visible)
+                        blurState.running = true
+                }
+            }
+
+            Process {
+                id: blurState
+
+                command: ["test", "-e", Quickshell.env("XDG_RUNTIME_DIR") + "/impasto-blur-off"]
+                onExited: code => blurLook.off = code === 0
+            }
+
+            Process {
+                id: blurSet
+            }
+
+            ToggleSwitch {
+                checked: !blurLook.off
+                onToggled: checked => {
+                    blurLook.off = !checked
+                    blurSet.command = [Quickshell.env("HOME") + "/.local/bin/blur-toggle", checked ? "on" : "off"]
+                    blurSet.running = true
+                }
             }
         }
     }
