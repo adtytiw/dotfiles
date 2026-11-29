@@ -13,3 +13,4 @@ Older history: `history/LOCAL-CHANGES.md` (items 1-23 and the 2026-11-28 invento
 - 2026-11-28 21:25  Moved the remote: this repo now pushes to the user's public adtytiw/dotfiles on branch impasto (not a separate private repo). Commits are authored with the GitHub noreply address; AGENTS.md says so
 - 2026-11-28 21:36  README: added desktop screenshot (screenshots/desktop.jpg, 2026-11-28) at the top
 - 2026-11-28 21:40  Removed PhoneBox agent (phonebox.service + ~/.local/share/PhoneBox, backed up) to save ~240 MB RAM; stopped the opencode background server
+- 2026-11-29 18:34  ytm-rs follows the active impasto theme: theme_manager.py writes ~/.local/share/ytm-rs/theme.conf (accent, text tones, surface, menu; no background so album art stays) on every palette push; new 'ytm-rs' toggle in Settings > Appearance targets

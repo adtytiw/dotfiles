@@ -36,6 +36,7 @@ impasto/system/usr/share/sddm/themes/impasto/Main.qml
 .local/share/icons/Fluent-green-dark-colour/index.theme
 .local/share/nautilus-python/extensions/impasto.py
 .local/share/wallpapers/daniel-j-schwarz-ZeGQ22v9Zhk-unsplash.jpg
+.local/share/ytm-rs/theme.conf
 # Never list credentials or tokens; sync.sh refuses them anyway.
 # ── outside impasto ─────────────────────────────────────────────────────────
 # Paths are relative to $HOME. Add one with: local/sync.sh track <path>

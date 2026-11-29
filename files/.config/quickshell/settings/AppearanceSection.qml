@@ -31,7 +31,7 @@ SettingsSection {
         { id: "terminal", label: "kitty" }, { id: "greeting", label: Tr.t("Terminal greeting") },
         { id: "btop", label: "btop" }, { id: "cava", label: "cava" },
         { id: "yazi", label: "yazi" }, { id: "nvim", label: "Neovim" },
-        { id: "imv", label: "imv" }, { id: "gtk", label: "GTK" },
+        { id: "imv", label: "imv" }, { id: "ytmrs", label: "ytm-rs" }, { id: "gtk", label: "GTK" },
         { id: "qt", label: Tr.t("Qt and KDE") }, { id: "vesktop", label: "Vesktop" }, { id: "zapfast", label: "ZapFast" },
         { id: "spotify", label: "Spotify" }, { id: "vscodium", label: "VS Code" },
         { id: "zen", label: "Zen" }, { id: "nautilus", label: "Nautilus" }
