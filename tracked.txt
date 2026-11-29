@@ -10,6 +10,7 @@
 .config/opencode/AGENTS.md
 .config/quickshell/bar/Bar.qml
 .config/quickshell/bar/island/TrayMenuPanel.qml
+.config/quickshell/bar/modules/ChipFace.qml
 .config/quickshell/bar/widgets/TrayWidget.qml
 .config/quickshell/bar/widgets/WorkspacesWidget.qml
 .config/quickshell/Commands.qml
